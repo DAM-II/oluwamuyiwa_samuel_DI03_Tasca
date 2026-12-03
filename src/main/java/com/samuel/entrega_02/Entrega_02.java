@@ -4,13 +4,15 @@
  */
 package com.samuel.entrega_02;
 
+import com.samuel.entrega_02.views.TestClockFrame;
+
 /**
  *
  * @author samuel
  */
 public class Entrega_02 {
     public static void main(String[] args){
-
+        java.awt.EventQueue.invokeLater(() -> new TestClockFrame().setVisible(true));
     }
     
 }
