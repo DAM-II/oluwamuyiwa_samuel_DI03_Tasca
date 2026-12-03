@@ -72,15 +72,16 @@ public class TestClockFrame extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(panelAlarmLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(spinnerAlarmMinute, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(spinnerAlarmHour, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(spinnerAlarmHour, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(panelAlarmLayout.createSequentialGroup()
                         .addComponent(labelAlarmMsg)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(textFieldAlarmMsg, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 93, Short.MAX_VALUE)
-                        .addComponent(btnSetAlarm)
-                        .addGap(27, 27, 27))))
+                        .addComponent(textFieldAlarmMsg, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(137, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelAlarmLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnSetAlarm)
+                .addContainerGap())
         );
         panelAlarmLayout.setVerticalGroup(
             panelAlarmLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -96,10 +97,10 @@ public class TestClockFrame extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addGroup(panelAlarmLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(labelAlarmMsg, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(panelAlarmLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(textFieldAlarmMsg, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(btnSetAlarm)))
-                .addContainerGap(42, Short.MAX_VALUE))
+                    .addComponent(textFieldAlarmMsg, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 14, Short.MAX_VALUE)
+                .addComponent(btnSetAlarm)
+                .addContainerGap())
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -138,10 +139,15 @@ public class TestClockFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_toggleBtnClockFormatActionPerformed
 
     private void btnSetAlarmActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSetAlarmActionPerformed
-        digitalClock.setAlarmHour((int) spinnerAlarmHour.getValue());
-        digitalClock.setAlarmMinute((int) spinnerAlarmMinute.getValue());
+        int hour = (int) spinnerAlarmHour.getValue();
+        int minute = (int) spinnerAlarmMinute.getValue();
+        digitalClock.setAlarmHour(hour);
+        digitalClock.setAlarmMinute(minute);
         digitalClock.setAlarmMessage(textFieldAlarmMsg.getText());
         digitalClock.setAlarmEnabled(true);
+
+        JOptionPane.showMessageDialog(this, "Alarm set for " + String.format("%02d:%02d", hour, minute));
+        textFieldAlarmMsg.setText("");
     }//GEN-LAST:event_btnSetAlarmActionPerformed
 
     
