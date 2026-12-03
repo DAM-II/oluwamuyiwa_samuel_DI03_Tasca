@@ -2,6 +2,8 @@ package com.samuel.entrega_02.components;
 
 import javax.swing.*;
 import java.io.Serializable;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 
 public class DigitalClock extends JLabel implements Serializable {
     private boolean format24h = true;
@@ -11,7 +13,15 @@ public class DigitalClock extends JLabel implements Serializable {
     private String alarmMessage = "";
 
     public DigitalClock(){
-        setText("00:00:00");
+        updateTime();
+        Timer timer = new Timer(1000, e -> updateTime());
+        timer.start();
+    }
+
+    private void updateTime(){
+        LocalTime currentTime = LocalTime.now();
+        DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern(format24h ? "HH:mm:ss" : "hh:mm:ss a");
+        setText(currentTime.format(timeFormatter));
     }
 
     public boolean isFormat24h() {
@@ -20,6 +30,7 @@ public class DigitalClock extends JLabel implements Serializable {
 
     public void setFormat24h(boolean format24h) {
         this.format24h = format24h;
+        updateTime();
     }
 
     public boolean isAlarmEnabled() {
